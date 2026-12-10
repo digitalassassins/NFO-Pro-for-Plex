@@ -362,6 +362,7 @@ class PlexNFOPlexAPIManager(QObject):
                     ext = "jpg"
                     
             file_path = save_path +"/"+ f"{save_filename}.{ext}"
+            #print("[SAVE PATH]: ", file_path)
             try:
                 if not os.path.isfile(file_path) or (os.path.isfile(file_path) and overwrite_file == True):
                     with open(file_path, "wb") as fd:

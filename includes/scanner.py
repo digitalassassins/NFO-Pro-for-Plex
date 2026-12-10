@@ -882,11 +882,17 @@ class ScannerWorker(QObject):
                                     self._scanner.generate_episode_nfo_file(episode, local_ep_nfo_folder, self._scanner.fileManager.remove_extension(local_ep_nfo), settings.get("saveActors", False) )
                             
                             ## if we have set to download thumbs, and the thumb exists on server then download
-                            if settings.get("downloadEpisodeThumb") == True:
-                                for image in episode.get("images"):
-                                    if image.get("type") == "snapshot":                                    
+                            if settings.get("downloadEpisodeThumb") == True:                                
+                                for image in episode.get("images"):   
+                                    #print("[EPISODE IMAGES:] ", episode.get("images"))
+                                    if image.get("type") == "snapshot":
                                         thumb_web_url = image.get("web_url")
-                                        self._scanner.download_media_file(self._scanner.fileManager.get_path(episode.get("locations")[0]), thumb_web_url, self._scanner.fileManager.remove_extension(self._scanner.fileManager.get_filename( episode.get("locations")[0]) ), "thumb")
+                                        thumb_local_folder = self._scanner.fileManager.get_path(episode.get("locations")[0])
+                                        episode_file_wo_ext = self._scanner.fileManager.remove_extension( self._scanner.fileManager.get_filename( episode.get("locations")[0]) )
+                                        #print("[EPISODE LOCATION]: ", thumb_local_folder)
+                                        #print("[EPISODE FILE]: ", episode_file_wo_ext)
+                                        #print("[EPISODE WEB URL:] ", thumb_web_url)
+                                        self._scanner.download_media_file(thumb_local_folder, thumb_web_url, episode_file_wo_ext, "thumb")
         
     def run(self):
         try:
